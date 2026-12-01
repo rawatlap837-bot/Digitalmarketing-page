@@ -9,7 +9,7 @@ export function PrimaryButton({ href = '#lead', children, className = '' }) {
   const content = (
     <span className="relative z-10 inline-flex items-center justify-center gap-2.5">
       <span>{children}</span>
-      <span aria-hidden="true" className="text-[24px] font-bold leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+      <span aria-hidden="true" className="text-[28px] sm:text-[30px] font-bold leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
     </span>
   )
   return href === '#lead'
