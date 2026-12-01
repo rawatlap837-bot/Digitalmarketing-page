@@ -197,7 +197,7 @@ function ComparisonPanel({ title, items, positive, side }) {
                         '--pulse-delay': `${panelDelay + PULSE_START - 300}ms`,
                         '--pulse-scale': 1.5,
                     }}
-                    className={`comparison-icon grid h-8 w-8 shrink-0 place-items-center rounded-full text-xl font-bold leading-none text-white sm:h-9 sm:w-9 sm:text-2xl ${tone.icon}`}
+                    className={`comparison-icon grid h-8 w-8 shrink-0 place-items-center rounded-full font-bold leading-none text-white sm:h-9 sm:w-9 ${positive ? 'text-xl sm:text-2xl' : 'text-[34px] sm:text-[38px]'} ${tone.icon}`}
                 >
                     {tone.symbol}
                 </span>
@@ -217,7 +217,7 @@ function ComparisonPanel({ title, items, positive, side }) {
                                 '--pulse-delay': `${panelDelay + PULSE_START + index * PULSE_STEP}ms`,
                                 '--pulse-scale': 1.7,
                             }}
-                            className={`comparison-icon grid h-7 w-7 shrink-0 place-items-center rounded-full text-base font-bold leading-none text-white ${tone.icon}`}
+                            className={`comparison-icon grid h-7 w-7 shrink-0 place-items-center rounded-full font-bold leading-none text-white sm:h-8 sm:w-8 ${positive ? 'text-base sm:text-lg' : 'text-[28px] sm:text-[32px]'} ${tone.icon}`}
                         >
                             {tone.symbol}
                         </span>

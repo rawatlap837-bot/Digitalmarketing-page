@@ -166,13 +166,13 @@ summary { cursor: pointer; }
 #mentor > div[aria-hidden] { background: #5B2DA8; }
 #invest > div[aria-hidden] { background: #5B2DA8; }
 #faq > div[aria-hidden] { background: #5B2DA8; }
-#faq .primary-cta { font-size: 18px !important; }
+#faq .primary-cta { font-size: 20px !important; }
 @media (min-width: 640px) {
   #faq .primary-cta { font-size: 22px !important; }
 }
 #ai.page-section h2 { font-size: clamp(36px, 4.5vw, 52px); }
-#ai .primary-cta { font-size: 18px !important; }
-#testimonials .primary-cta { font-size: 18px !important; }
+#ai .primary-cta { font-size: 20px !important; }
+#testimonials .primary-cta { font-size: 20px !important; }
 @media (min-width: 640px) {
   #testimonials .primary-cta { font-size: 22px !important; }
 }
@@ -185,7 +185,7 @@ summary { cursor: pointer; }
 #audience ul .audience-card { grid-column: auto; display: flex; flex-direction: column; align-items: center; padding: 8px; text-align: center; background: rgba(40,14,78,.3); }
 #audience .audience-card h3 { font-size: 14px; }
 #audience .audience-card p { font-size: 12px; }
-#audience .primary-cta { font-size: 18px !important; }
+#audience .primary-cta { font-size: 20px !important; }
 @media (min-width: 640px) {
   #audience .primary-cta { font-size: 22px !important; }
 }

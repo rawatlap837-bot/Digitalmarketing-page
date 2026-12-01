@@ -39,7 +39,7 @@ export default function ContentBlock({ block, alternate = false }) {
           ))}
           <InstituteCarousel />
           <div className="mt-7 flex justify-center sm:mt-8">
-            <PrimaryButton className="w-full !px-5 !text-lg min-[420px]:w-auto sm:!text-xl">Book Your Slot Now</PrimaryButton>
+            <PrimaryButton className="w-full !px-5 !text-xl min-[420px]:w-auto sm:!text-xl">Book Your Slot Now</PrimaryButton>
           </div>
         </div>
       ) : (
