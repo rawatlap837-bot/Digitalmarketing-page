@@ -1,6 +1,6 @@
+import { useEffect, useRef } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Location01Icon } from '@hugeicons/core-free-icons'
-import { useEffect, useRef } from 'react'
 
 const institutePhotos = [
   { src: '/images/file_000000003034822fa73bc34086bbe19c.webp', alt: 'Creative Adhyayan institute storefront' },
@@ -12,47 +12,113 @@ const institutePhotos = [
 export default function InstituteCarousel() {
   const slides = [...institutePhotos, ...Array.from({ length: Math.max(0, 3 - institutePhotos.length) }, (_, i) => ({ placeholder: true, alt: `Institute Photo ${institutePhotos.length + i + 1}` }))]
   const carouselRef = useRef(null)
-  const resumeAt = useRef(0)
+  const firstListRef = useRef(null)
 
   useEffect(() => {
     const carousel = carouselRef.current
-    if (!carousel || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const firstList = firstListRef.current
+    if (!carousel || !firstList || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const pauseAfterInteraction = () => { resumeAt.current = Date.now() + 6500 }
-    const timer = window.setInterval(() => {
-      if (Date.now() < resumeAt.current) return
-      const firstSlide = carousel.querySelector('li')
-      if (!firstSlide) return
-      const step = firstSlide.getBoundingClientRect().width + 16
-      const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 2
-      carousel.scrollTo({ left: atEnd ? 0 : carousel.scrollLeft + step, behavior: 'smooth' })
-    }, 4000)
+    let rafId = 0
+    let lastTime = performance.now()
+    let hovered = false
+    let dragging = false
+    let dragStartX = 0
+    let dragStartScroll = 0
+    let resumeAt = 0
+    let carry = 0
 
-    carousel.addEventListener('pointerdown', pauseAfterInteraction, { passive: true })
-    carousel.addEventListener('wheel', pauseAfterInteraction, { passive: true })
-    carousel.addEventListener('touchstart', pauseAfterInteraction, { passive: true })
-    carousel.addEventListener('keydown', pauseAfterInteraction)
+    const pauseBriefly = (ms = 2200) => {
+      resumeAt = Date.now() + ms
+    }
+
+    const tick = now => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
+
+      if (!hovered && !dragging && Date.now() >= resumeAt) {
+        const loopWidth = firstList.offsetWidth
+        if (loopWidth > 0) {
+          carry += 80 * dt
+          const step = Math.trunc(carry)
+          if (step >= 1) {
+            carry -= step
+            const next = carousel.scrollLeft + step
+            carousel.scrollLeft = next >= loopWidth ? next - loopWidth : next
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    const onMouseEnter = () => { hovered = true }
+    const onMouseLeave = () => { hovered = false; dragging = false }
+    const onTouchStart = () => { pauseBriefly(2500) }
+    const onWheel = () => { pauseBriefly(2500) }
+    const onKeyDown = () => { pauseBriefly(2500) }
+
+    const onPointerDown = event => {
+      if (event.pointerType === 'touch') return
+      dragging = true
+      dragStartX = event.clientX
+      dragStartScroll = carousel.scrollLeft
+      carousel.setPointerCapture?.(event.pointerId)
+    }
+
+    const onPointerMove = event => {
+      if (!dragging) return
+      carousel.scrollLeft = dragStartScroll - (event.clientX - dragStartX)
+    }
+
+    const onPointerUp = event => {
+      if (!dragging) return
+      dragging = false
+      pauseBriefly(2000)
+      carousel.releasePointerCapture?.(event.pointerId)
+    }
+
+    rafId = window.requestAnimationFrame(tick)
+    carousel.addEventListener('mouseenter', onMouseEnter)
+    carousel.addEventListener('mouseleave', onMouseLeave)
+    carousel.addEventListener('touchstart', onTouchStart, { passive: true })
+    carousel.addEventListener('wheel', onWheel, { passive: true })
+    carousel.addEventListener('keydown', onKeyDown)
+    carousel.addEventListener('pointerdown', onPointerDown)
+    carousel.addEventListener('pointermove', onPointerMove)
+    carousel.addEventListener('pointerup', onPointerUp)
+    carousel.addEventListener('pointercancel', onPointerUp)
+
     return () => {
-      window.clearInterval(timer)
-      carousel.removeEventListener('pointerdown', pauseAfterInteraction)
-      carousel.removeEventListener('wheel', pauseAfterInteraction)
-      carousel.removeEventListener('touchstart', pauseAfterInteraction)
-      carousel.removeEventListener('keydown', pauseAfterInteraction)
+      window.cancelAnimationFrame(rafId)
+      carousel.removeEventListener('mouseenter', onMouseEnter)
+      carousel.removeEventListener('mouseleave', onMouseLeave)
+      carousel.removeEventListener('touchstart', onTouchStart)
+      carousel.removeEventListener('wheel', onWheel)
+      carousel.removeEventListener('keydown', onKeyDown)
+      carousel.removeEventListener('pointerdown', onPointerDown)
+      carousel.removeEventListener('pointermove', onPointerMove)
+      carousel.removeEventListener('pointerup', onPointerUp)
+      carousel.removeEventListener('pointercancel', onPointerUp)
     }
   }, [])
 
   return (
-    <div className="mt-8">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-        <div><h3 className="text-base font-bold text-white sm:text-lg">A Look Inside Our Institute</h3></div>
-        <span className="text-[10px] text-[#C9B7DD] lg:hidden">Swipe To Explore →</span>
+    <div className="mt-6">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+        <div><h3 className="text-base font-bold text-[#21123B] sm:text-lg">A Look Inside Our Institute</h3></div>
+        <span className="text-[11px] font-medium text-[#7147B8]">Swipe Or Drag To Explore →</span>
       </div>
-      <div ref={carouselRef} className="institute-carousel overflow-x-auto pb-2" tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Institute photo carousel">
-        <ul className="flex gap-4">
-          {slides.map((photo, index) => <li key={photo.src || index} className="w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl bg-white/[.06] sm:w-[calc((100%_-_16px)/2)] lg:w-[calc((100%_-_32px)/3)]">
-            {photo.placeholder ? <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 bg-gradient-to-br from-white/[.04] to-[#1F0D39]/30 text-[#C9B7DD]"><span className="grid h-12 w-12 place-items-center rounded-full bg-white/[.06] text-[#EFBF04]/80"><HugeiconsIcon icon={Location01Icon} size={25} aria-hidden="true" /></span><span className="text-xs">Institute Photos Coming Soon</span></div> : <img src={photo.src} alt={photo.alt} width="800" height="600" loading="lazy" className="aspect-[4/3] w-full object-cover" />}
-          </li>)}
-        </ul>
+      <div ref={carouselRef} className="institute-carousel cursor-grab overflow-x-auto pb-2 active:cursor-grabbing select-none" tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Institute photo carousel">
+        <div className="flex w-max">
+          {[0, 1].map(copy => (
+            <ul key={copy} ref={copy === 0 ? firstListRef : undefined} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 gap-4 pr-4">
+              {slides.map((photo, index) => <li key={`${copy}-${photo.src || index}`} className="w-[74vw] max-w-[300px] shrink-0 overflow-hidden rounded-2xl bg-[#F3ECFC] sm:w-[320px] sm:max-w-none lg:w-[360px]">
+                {photo.placeholder ? <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#F3ECFC] to-[#E6DCEF] text-[#502F81]"><span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#7147B8]"><HugeiconsIcon icon={Location01Icon} size={25} aria-hidden="true" /></span><span className="text-xs">Institute Photos Coming Soon</span></div> : <img src={photo.src} alt={photo.alt} width="800" height="600" loading="eager" decoding="async" draggable="false" className="pointer-events-none aspect-[4/3] w-full object-cover" />}
+              </li>)}
+            </ul>
+          ))}
+        </div>
       </div>
     </div>
   )

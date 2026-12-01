@@ -23,14 +23,14 @@ export default function AiToolsGrid() {
             <span className="mb-1 w-fit rounded-full border border-[#7147B8]/10 bg-white/55 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[.13em] text-[#7147B8]">{label}</span>
             <h3 className="mb-1 min-h-0 font-['Bricolage_Grotesque'] text-xl font-bold leading-snug text-[#302342] sm:mb-4 sm:min-h-[2.8rem] sm:text-2xl">{title}</h3>
             <div className="mt-auto flex flex-wrap items-start gap-x-4 gap-y-1 border-t border-[#49345F]/10 pt-1 sm:gap-y-3 sm:pt-4">
-            {tools.map(([name, logo]) => (
-              <div key={logo} className="flex w-[72px] flex-col items-center gap-1.5">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/80 bg-white shadow-[0_4px_12px_rgba(43,25,72,.1)] transition-transform duration-200 group-hover:scale-[1.03] sm:h-16 sm:w-16">
-                  <img src={`/images/tools/${logo}.webp`} alt="" width="40" height="40" loading="lazy" className="h-10 w-10 object-contain sm:h-11 sm:w-11" />
-                </span>
-                <span className="min-h-8 text-center text-xs font-semibold leading-snug text-[#49345F]">{name}</span>
-              </div>
-            ))}
+              {tools.map(([name, logo]) => (
+                <div key={logo} className="flex w-[72px] flex-col items-center gap-1.5">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/80 bg-white shadow-[0_4px_12px_rgba(43,25,72,.1)] transition-transform duration-200 group-hover:scale-[1.03] sm:h-16 sm:w-16">
+                    <img src={`/images/tools/${logo}.webp`} alt="" width="40" height="40" loading="eager" decoding="async" className="h-10 w-10 object-contain sm:h-11 sm:w-11" />
+                  </span>
+                  <span className="min-h-8 text-center text-xs font-semibold leading-snug text-[#49345F]">{name}</span>
+                </div>
+              ))}
             </div>
           </div>
         </li>

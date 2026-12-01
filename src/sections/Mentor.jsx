@@ -5,7 +5,7 @@ export default function Mentor() {
       <div className="flex flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#32165E]">
         <div className="order-1 flex flex-col items-center justify-center bg-gradient-to-br from-[#513085] to-[#3B1C68] p-3 pb-6 text-center sm:p-4 sm:pb-7">
           <div className="mb-5 w-full max-w-[420px] overflow-hidden rounded-xl">
-            <img src="/images/SohilAlvi.webp" alt="Sohil Alvi, digital marketing mentor at Creative Adhyayan" width="640" height="895" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+            <img src="/images/SohilAlvi.webp" alt="Sohil Alvi, digital marketing mentor at Creative Adhyayan" width="640" height="895" loading="eager" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
           </div>
           <h3 className="mb-2 font-['Bricolage_Grotesque'] text-3xl font-bold text-[#EFBF04]">Sohil Alvi</h3>
           <p className="max-w-xs text-sm font-semibold text-white">Your Digital Marketing Mentor</p>

@@ -29,9 +29,52 @@ export default function App() {
       target.classList.add('page-reveal')
       observer.observe(target)
     })
+
+    // Fade every visible text and UI component upward as it enters the viewport.
+    // Includes cards, lists, buttons, images, forms and FAQ rows.
+    const componentSelector = 'main h1, main h2, main h3, main p, main li, main label, main summary, main blockquote, main dt, main dd, main button:not(.primary-cta), main a:not(.primary-cta), main form, main article, main [class*="card"], main [class*="grid"] > li, footer h2, footer h3, footer p, footer li, footer a, footer button'
+
+    const textObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('text-fade-up-is-visible')
+          textObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' })
+
+    let staggerIndex = 0
+
+    function prepareFadeTargets(root = document) {
+      root.querySelectorAll(componentSelector).forEach(target => {
+        if (target.classList.contains('text-fade-up')) return
+        target.classList.add('text-fade-up')
+        target.style.setProperty('--fade-delay', `${Math.min(staggerIndex++ % 5, 4) * 45}ms`)
+        textObserver.observe(target)
+      })
+    }
+
+    prepareFadeTargets()
+
+    // Catch components mounted after initial render, especially the lead form modal.
+    const mutationObserver = new MutationObserver(mutations => {
+      let changed = false
+      mutations.forEach(mutation => {
+        if (mutation.addedNodes.length) changed = true
+      })
+      if (changed) prepareFadeTargets(document)
+    })
+    mutationObserver.observe(document.body, { childList: true, subtree: true })
+
     return () => {
       observer.disconnect()
+      textObserver.disconnect()
+      mutationObserver.disconnect()
       revealTargets.forEach(target => target.classList.remove('page-reveal', 'is-revealed'))
+      document.querySelectorAll('.text-fade-up').forEach(target => {
+        target.classList.remove('text-fade-up', 'text-fade-up-is-visible')
+        target.style.removeProperty('--fade-delay')
+      })
     }
   }, [])
 

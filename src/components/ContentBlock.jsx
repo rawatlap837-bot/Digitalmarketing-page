@@ -4,6 +4,7 @@ import ProblemInsights from './ProblemInsights'
 import AiToolsGrid from './AiToolsGrid'
 import InstituteCarousel from './InstituteCarousel'
 import ProjectTimeline from './ProjectTimeline'
+import { PrimaryButton } from './Buttons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { AiBrain01Icon, Video01Icon, Certificate01Icon, BriefcaseBusinessIcon, ChartLineData01Icon, Location01Icon, MoneyBag01Icon, Task01Icon } from '@hugeicons/core-free-icons'
 
@@ -16,7 +17,7 @@ function ListItem({ text, light }) {
 
 export default function ContentBlock({ block, alternate = false }) {
   // Keep the data names descriptive so page copy is easier to edit.
-  const { id, title, paragraphs = [], items, modules, chips, notes = [], hideHeading = false, hideParagraphs = false, hideCta = false } = block
+  const { id, title, subHeading, paragraphs = [], items, modules, chips, notes = [], hideHeading = false, hideParagraphs = false, hideCta = false } = block
   const featured = id === 'problem'
   const processLayout = id === 'can'
   const agency = id === 'agency'
@@ -29,15 +30,26 @@ export default function ContentBlock({ block, alternate = false }) {
 
   return (
     <Section id={id} title={title} highlight={block.highlight} alternate={alternate} light={alternate} hideHeading={hideHeading} hideCta={hideCta}>
-      {!hideParagraphs && paragraphs.map((text, index) => {
-        const proof = agency && text.match(/^(.*?)(\s*\[Add proof:[^\]]+\])$/)
-        return proof
-          ? <div key={index} className="mb-5 max-w-3xl"><p className="mb-4 text-base leading-7 text-[#594D6B] sm:text-lg"><RichText>{proof[1]}</RichText></p><div className="flex items-start gap-3 rounded-xl border border-[#DCD2F1] bg-[#F7F4FB] p-4 text-sm leading-6 text-[#594D6B]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#EDE8F8] text-[#6346B4]"><HugeiconsIcon icon={ChartLineData01Icon} size={19} aria-hidden="true" /></span><span><RichText>{proof[2].trim()}</RichText></span></div></div>
-          : <p key={index} className={`${alternate ? 'text-[#594D6B]' : 'text-[#D0C7E0]'} ${featured ? 'text-base font-semibold sm:text-xl leading-7 sm:leading-8' : id === 'solution' ? `text-lg leading-8 sm:text-lg ${index === 0 ? 'mb-8 sm:mb-10' : 'mt-2 mb-4 sm:mb-5'}` : 'text-base sm:text-lg'} ${id === 'modules' ? 'mt-0 max-w-3xl mb-4 sm:mb-5' : id !== 'solution' ? 'max-w-3xl mb-4 sm:mb-5' : 'max-w-3xl'}`}><RichText>{text}</RichText></p>
-      })}
-      {id === 'solution' && <>
-        <InstituteCarousel />
-      </>}
+      {id === 'solution' ? (
+        <div className="mx-auto max-w-4xl rounded-[28px] border border-[#E6DCEF] bg-white p-5 shadow-[0_18px_46px_rgba(67,32,120,.09)] sm:p-8 lg:p-10">
+          {subHeading && <h3 className="mb-4 text-left text-xl font-bold leading-snug text-[#21123B] sm:text-2xl">{subHeading}</h3>}
+          <span aria-hidden="true" className="mb-4 block h-[3px] w-10 rounded-full bg-[#EFBF04]" />
+          {!hideParagraphs && paragraphs.map((text, index) => (
+            <p key={index} className="mb-6 text-left text-[15px] leading-relaxed text-[#4F4363] sm:text-base"><RichText>{text}</RichText></p>
+          ))}
+          <InstituteCarousel />
+          <div className="mt-7 flex justify-center sm:mt-8">
+            <PrimaryButton className="w-full !px-5 !text-lg min-[420px]:w-auto sm:!text-xl">Book Your Slot Now</PrimaryButton>
+          </div>
+        </div>
+      ) : (
+        !hideParagraphs && paragraphs.map((text, index) => {
+          const proof = agency && text.match(/^(.*?)(\s*\[Add proof:[^\]]+\])$/)
+          return proof
+            ? <div key={index} className="mb-5 max-w-3xl"><p className="mb-4 text-base leading-7 text-[#594D6B] sm:text-lg"><RichText>{proof[1]}</RichText></p><div className="flex items-start gap-3 rounded-xl border border-[#DCD2F1] bg-[#F7F4FB] p-4 text-sm leading-6 text-[#594D6B]"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#EDE8F8] text-[#6346B4]"><HugeiconsIcon icon={ChartLineData01Icon} size={19} aria-hidden="true" /></span><span><RichText>{proof[2].trim()}</RichText></span></div></div>
+            : <p key={index} className={`${alternate ? 'text-[#594D6B]' : 'text-[#D0C7E0]'} ${featured ? 'text-base font-semibold sm:text-xl leading-7 sm:leading-8' : 'text-base sm:text-lg'} ${id === 'modules' ? 'mt-0 max-w-3xl mb-4 sm:mb-5' : 'max-w-3xl mb-4 sm:mb-5'}`}><RichText>{text}</RichText></p>
+        })
+      )}
       {featured && items && <ProblemInsights items={items} />}
       {id === 'ai' && <AiToolsGrid />}
       {processLayout && items && <ProjectTimeline items={items} />}
@@ -67,7 +79,7 @@ export default function ContentBlock({ block, alternate = false }) {
               [['Google Ads', 'google-ads'], ['Mailchimp', 'mailchimp'], ['WhatsApp', 'whatsapp']],
               [['GA4', 'ga4'], ['Looker Studio', 'looker-studio'], ['Make', 'make']],
               [['Notion', 'notion'], ['Canva', 'canva'], ['ChatGPT', 'chatgpt']],
-            ][index].map(([name, logo]) => <img key={logo} src={`/images/tools/${logo}.${logo === 'looker-studio' ? 'svg' : 'webp'}`} alt={name} title={name} width="32" height="32" loading="lazy" className="h-8 w-8 object-contain" />)}
+            ][index].map(([name, logo]) => <img key={logo} src={`/images/tools/${logo}.${logo === 'looker-studio' ? 'svg' : 'webp'}`} alt={name} title={name} width="32" height="32" loading="eager" decoding="async" className="h-8 w-8 object-contain" />)}
           </div>
           <div className={`mt-auto rounded-xl border p-3.5 ${index === 5 ? 'border-[#E2C771] bg-[#FFF0B8]' : 'border-[#E8DDF4] bg-[#F6F0FC]'}`}>
             <span className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7147B8]"><HugeiconsIcon icon={BriefcaseBusinessIcon} size={15} aria-hidden="true" />What You Build</span>

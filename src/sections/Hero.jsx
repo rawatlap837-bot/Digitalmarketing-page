@@ -8,8 +8,8 @@ import { BriefcaseBusinessIcon, Certificate01Icon, Task01Icon, Video01Icon } fro
 const heroContent = {
   eyebrow: 'Run by a Real Marketing Agency',
   title: 'Best AI Digital Marketing Institute in Sangam Vihar',
-  description: 'Become an AI-powered digital marketer in just 6 months and get high-paying job opportunities',
-  primaryButton: 'Book your slot now',
+  description: 'Become An AI-Powered Digital Marketer In Just 6 Months And Get High-Paying Job Opportunities',
+  primaryButton: 'Book Your Slot Now',
   note: '',
   trustPoints: ['Practical Training', 'Job Assistance', 'Industry Certificate', 'Live Projects', 'EMI Fee Payment'],
 }
@@ -30,15 +30,15 @@ export default function Hero() {
             ? <span key={index} className="font-['Bricolage_Grotesque'] font-bold text-[#EFBF04]">{part}</span>
             : part)}
         </h1>
-        <p className="hero-demo-badge relative isolate mx-auto mb-4 w-full max-w-[400px] overflow-hidden rounded-full border border-[#EFBF04]/50 bg-[#291145]/65 px-5 py-2.5 font-['Bricolage_Grotesque'] text-sm font-bold leading-snug text-white shadow-[0_8px_24px_rgba(18,5,38,.2)] sm:mb-6 sm:px-7 sm:py-3 sm:text-base">
+        <p className="hero-demo-badge relative isolate mx-auto mb-4 w-full max-w-[400px] overflow-hidden rounded-full border border-[#EFBF04]/50 bg-[#291145]/65 px-5 py-2.5 font-['Bricolage_Grotesque'] text-[20px] font-bold leading-snug text-white shadow-[0_8px_24px_rgba(18,5,38,.2)] sm:mb-6 sm:px-7 sm:py-3 sm:text-base">
           <span className="sr-only">Join a Free Demo Session Every Saturday</span>
           <span aria-hidden="true" className="hero-demo-track">
             <span className="hero-demo-item">Join a <span className="text-[#FFD027]">Free Demo Session</span> Every Saturday</span>
             <span className="hero-demo-item">Join a <span className="text-[#FFD027]">Free Demo Session</span> Every Saturday</span>
           </span>
         </p>
-        <p className="mx-auto mb-7 max-w-3xl text-lg leading-relaxed text-white/90 sm:mb-9 sm:text-xl">
-          Become an <strong className="font-extrabold text-[#E8C9FF] underline decoration-[#FFD027] decoration-2 underline-offset-4">AI-powered digital marketer</strong> in just 6 months and get <strong className="font-extrabold text-[#E8C9FF] underline decoration-[#FFD027] decoration-2 underline-offset-4">high-paying job opportunities</strong>.
+        <p className="mx-auto mb-7 max-w-3xl text-[18px] leading-relaxed text-white/90 sm:mb-9 sm:text-xl">
+          Become An <strong className="font-extrabold capitalize text-[#E8C9FF] underline decoration-[#FFD027] decoration-2 underline-offset-4">AI-Powered Digital Marketer</strong> In Just 6 Months And Get <strong className="font-extrabold text-[#E8C9FF] underline decoration-[#FFD027] decoration-2 underline-offset-4">High-Paying Job Opportunities</strong>.
         </p>
         <div className="mb-4 flex justify-center sm:mb-5"><PrimaryButton className="w-full min-[520px]:w-auto">{heroContent.primaryButton}</PrimaryButton></div>
         {heroContent.note && <p className="text-white/75 text-base sm:text-base mb-7 sm:mb-9"><RichText>{heroContent.note}</RichText></p>}

@@ -1,5 +1,4 @@
-﻿
-import { useState } from 'react'
+﻿import { useState } from 'react'
 const tools = [
   ['ChatGPT', 'chatgpt.com'], ['Claude', 'claude.ai'],
   ['Gemini', 'gemini.google.com'], ['Perplexity', 'perplexity.ai'],
@@ -26,7 +25,7 @@ function ToolLogo({ name, domain }) {
   return (
     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-xs font-bold text-[#6346B4] sm:h-11 sm:w-11 sm:rounded-xl">
       {failed ? name.slice(0, 2).toUpperCase() : (
-        <img src={logoSrc} alt="" width="28" height="28" className="h-6 w-6 object-contain sm:h-7 sm:w-7" loading="lazy" onError={() => setFailed(true)} />
+        <img src={logoSrc} alt="" width="28" height="28" className="h-6 w-6 object-contain sm:h-7 sm:w-7" loading="eager" decoding="async" onError={() => setFailed(true)} />
       )}
     </span>
   )

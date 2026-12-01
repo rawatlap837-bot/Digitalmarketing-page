@@ -62,55 +62,66 @@ export default function LeadForm({ id, onSuccess }) {
     setIsSending(true)
 
     try {
-      // Save to the CRM first. The category value makes it appear
-      // under the Digital Marketing tab in CRM.
-      const crmResponse = await fetch(crmEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          external_lead_id: submissionId,
-          name: values.name.trim(),
-          phone: values.phone.trim(),
-          email: values.email.trim(),
-          service_name: 'Digital Marketing Course',
-          lead_source: 'Digital Marketing',
-          message: `Current status: ${values.status}`,
-          landing_page_url: window.location.href,
-        }),
-      })
+      const controller = new AbortController()
+      const timeoutId = window.setTimeout(() => controller.abort(), 12000)
 
-      const crmResult = await crmResponse.json().catch(() => ({}))
-
-      if (!crmResponse.ok || crmResult.error) {
-        throw new Error(
-          crmResult.error || 'CRM mein details save nahi ho paayi.'
-        )
+      const leadPayload = {
+        external_lead_id: submissionId,
+        name: values.name.trim(),
+        phone: values.phone.trim(),
+        email: values.email.trim(),
+        service_name: 'Digital Marketing Course',
+        lead_source: 'Digital Marketing',
+        message: `Current status: ${values.status}`,
+        landing_page_url: window.location.href,
       }
 
-      // Also send to Google Sheets via Apps Script.
-      // Its no-cors response is opaque, so the browser cannot verify the sheet write.
-      if (sheetWebhookUrl) {
-        await fetch(sheetWebhookUrl, {
+      const crmRequest = fetch(crmEndpoint, {
+        method: 'POST',
+        signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadPayload),
+      }).then(async response => {
+        const result = await response.json().catch(() => ({}))
+        if (!response.ok || result.error) {
+          throw new Error(result.error || 'CRM submission failed.')
+        }
+        return true
+      })
+
+      const sheetRequest = sheetWebhookUrl
+        ? fetch(sheetWebhookUrl, {
           method: 'POST',
           mode: 'no-cors',
+          signal: controller.signal,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            ...values,
-            external_lead_id: submissionId,
-            lead_source: 'Digital Marketing',
-            service_name: 'Digital Marketing Course',
-            landing_page_url: window.location.href,
-          }),
+          body: JSON.stringify({ ...leadPayload, ...values }),
+        })
+        : Promise.reject(new Error('Sheet webhook is not configured.'))
+
+      const results = await Promise.allSettled([crmRequest, sheetRequest])
+      window.clearTimeout(timeoutId)
+
+      if (results.every(result => result.status === 'rejected')) {
+        throw results.find(result => result.reason?.name === 'AbortError')?.reason
+        || new Error('Details send nahi hui. Connection check karke dobara try karein.')
+      }
+
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', {
+          content_name: 'Digital Marketing Course',
+          content_category: 'Course Enquiry',
         })
       }
 
       onSuccess?.()
       setValues({ name: '', phone: '', email: '', status: '' })
-      setErrors({})
       setSubmissionId(createSubmissionId())
     } catch (error) {
       setSubmitError(
-        error.message || 'Details send nahi hui. Connection check karke dobara try karein.'
+        error.name === 'AbortError'
+          ? 'Server response mein der ho rahi hai. Please dobara try karein.'
+          : error.message || 'Details send nahi hui. Connection check karke dobara try karein.'
       )
     } finally {
       setIsSending(false)
@@ -150,7 +161,7 @@ export default function LeadForm({ id, onSuccess }) {
     <form
       onSubmit={submit}
       noValidate
-      className="grid gap-4 rounded-[24px] border border-white/10 bg-gradient-to-br from-[#30204D] to-[#171126] p-5 text-white shadow-[0_24px_70px_rgba(26,10,53,.4)] sm:gap-5 sm:p-8"
+      className="grid max-h-[calc(100vh-24px)] gap-3 overflow-y-auto rounded-[20px] border border-white/10 bg-gradient-to-br from-[#30204D] to-[#171126] p-4 text-white shadow-[0_24px_70px_rgba(26,10,53,.55)] sm:max-h-[calc(100vh-48px)] sm:gap-5 sm:rounded-[24px] sm:p-8"
     >
       <div className="pr-8">
         <p className="mb-1 text-[11px] font-bold uppercase tracking-[.14em] text-[#FFD027]">Free course enquiry</p>

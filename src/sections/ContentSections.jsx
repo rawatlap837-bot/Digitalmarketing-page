@@ -25,8 +25,9 @@ const contentSections = [
     id: 'solution',
     title: 'About',
     highlight: 'Creative Adhyayan',
+    hideCta: true,
     paragraphs: [
-      'At Creative Adhyayan, We Focus More On **Practical Learning** Alongside Theoretical Knowledge. Since Our Institute Is Backed By A **Real Digital Marketing Agency**, We Understand What The Industry Actually Demands.',
+      'At **Creative Adhyayan**, We Focus More On __Practical Learning__ Alongside Theoretical Knowledge. Since Our Institute Is Backed By A __Real Digital Marketing Agency__, We Understand What The __Industry Actually Demands__.',
     ],
   },
   {

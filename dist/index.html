@@ -14,8 +14,39 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-NynaiDql.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DFKPI4cT.css">
+    <!-- Meta Pixel Code: load only with an internet connection. -->
+    <script>
+      if (navigator.onLine) {
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () {
+            n.callMethod
+              ? n.callMethod.apply(n, arguments)
+              : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n;
+          n.loaded = !0;
+          n.version = "2.0";
+          n.queue = [];
+          t = b.createElement(e);
+          t.async = !0;
+          t.src = v;
+          s = b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t, s);
+        })(
+          window,
+          document,
+          "script",
+          "https://connect.facebook.net/en_US/fbevents.js",
+        );
+        fbq("init", "1242947804447077", {}, { test_event_code: "TEST19831" });
+        fbq("track", "PageView");
+      }
+    </script>
+    <!-- End Meta Pixel Code -->
+    <script type="module" crossorigin src="/assets/index-DV9rc4zn.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DEOj4NBk.css">
   </head>
   <body>
     <div id="root"></div>

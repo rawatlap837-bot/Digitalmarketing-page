@@ -23,14 +23,31 @@ body {
   background-image: radial-gradient(ellipse at 12% 4%, rgba(151,113,255,.22), transparent 34%), radial-gradient(ellipse at 90% 28%, rgba(209,192,255,.11), transparent 34%), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
   background-size: auto, auto, 56px 56px, 56px 56px;
 }
-#root, .page-section, .comparison-section {
+.page-section, .comparison-section {
   -webkit-overflow-scrolling: touch;
   transform: translateZ(0);
 }
 .page-reveal { opacity: 0; transition: opacity .85s ease; }
 .page-reveal.is-revealed { opacity: 1; }
+.text-fade-up {
+  opacity: 0;
+  translate: 0 22px;
+  will-change: opacity, translate;
+  transition:
+    opacity .75s cubic-bezier(.22, 1, .36, 1) var(--fade-delay, 0ms),
+    translate .75s cubic-bezier(.22, 1, .36, 1) var(--fade-delay, 0ms);
+}
+.text-fade-up-is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .page-reveal { opacity: 1; }
+  .text-fade-up {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
 }
 h1, h2, h3 { font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: -.035em; }
 h1 { text-wrap: balance; }
@@ -136,7 +153,7 @@ summary { cursor: pointer; }
 #problem > div[aria-hidden] { background: #F3ECFC; }
 #problem h2,
 #problem p { margin-left: auto; margin-right: auto; }
-#solution strong { color: #fff; }
+#solution strong { color: #7147B8; }
 #ai h2, #can h2 { max-width: 30ch; }
 #ai > div[aria-hidden] { background: #5B2DA8; }
 #mentor > div[aria-hidden] { background: #5B2DA8; }
@@ -316,37 +333,30 @@ summary { cursor: pointer; }
 @media (min-width: 640px) {
   #modules .module-card { position: static; z-index: auto; }
 }
-#solution h2 { margin-left: auto; margin-right: auto; text-align: center; }
-#solution h2 { border: 0; padding-bottom: 0; }
-#solution.page-section { padding-top: 48px; padding-bottom: 48px; }
+#solution.page-section { padding-top: 40px; padding-bottom: 48px; }
 @media (max-width: 639px) {
-  #solution.page-section { padding-top: 24px; }
+  #solution.page-section { padding-top: 28px; }
 }
-#solution h2 { margin-bottom: 22px; }
-#solution > div:not([aria-hidden]) > div > p { max-width: 760px; font-size: 15px; }
-@media (max-width: 639px) {
-  #solution > div:not([aria-hidden]) > div > p { text-align: center; }
-}
+#solution h2 { margin-left: auto; margin-right: auto; margin-bottom: 24px; border: 0; padding-bottom: 0; text-align: center; color: #21123B; }
+#solution h2 span { color: #7147B8; }
 #solution > div:not([aria-hidden]) {
   background: transparent;
   width: 100%;
   border: 0;
   border-radius: 0;
-  padding: 28px 20px;
+  padding: 20px 16px;
 }
 #solution > div[aria-hidden] {
-  background: linear-gradient(135deg, #432078 0%, #32165E 100%);
+  background: #F3ECFC;
 }
-.institute-carousel { scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+#solution h3 { color: #21123B; }
+.institute-carousel { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .institute-carousel::-webkit-scrollbar { display: none; }
 @media (min-width: 640px) {
   #solution > div:not([aria-hidden]) { padding: 36px 28px; }
 }
 @media (min-width: 1024px) {
   #solution > div:not([aria-hidden]) { padding: 44px 40px; }
-}
-@media (min-width: 1024px) {
-  #solution h2 { margin-left: 0; margin-right: 0; text-align: left; }
 }
 .benefit-card { animation: none; border-color: #C8B4E8; }
 .benefit-card:hover { border-color: #D6C5F1; }
@@ -425,3 +435,20 @@ summary { cursor: pointer; }
 .comparison-symbol::after { content: ''; position: absolute; inset: -5px; border-radius: inherit; border: 1px solid currentColor; opacity: .22; animation: comparison-halo 2.4s ease-out infinite; }
 @keyframes comparison-orb-float { 0%, 100% { transform: translate3d(0,0,0) scale(.9); } 50% { transform: translate3d(30px,-24px,0) scale(1.12); } }
 @keyframes comparison-halo { 0% { transform: scale(.75); opacity: .55; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+/* Comparison section typography */
+.comparison-title h2 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.comparison-row > span:last-child {
+  font-size: 16px;
+  line-height: 1.45;
+}
+@media (min-width: 640px) {
+  .comparison-title h2 {
+    font-size: 28px;
+  }
+  .comparison-row > span:last-child {
+    font-size: 18px;
+  }
+}
