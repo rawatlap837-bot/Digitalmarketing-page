@@ -1,4 +1,4 @@
-export const primaryButtonClass = 'primary-cta relative isolate overflow-hidden inline-flex items-center justify-center min-h-[62px] px-9 py-3.5 rounded-full font-bold text-xl sm:text-2xl text-[#21123B] bg-[#EFBF04] hover:bg-[#FFD027] border border-[#E5AE00] shadow-[0_12px_36px_rgba(17,4,40,.28),0_0_24px_rgba(239,191,4,.22)] hover:shadow-[0_16px_42px_rgba(17,4,40,.32),0_0_30px_rgba(239,191,4,.34)] hover:-translate-y-0.5 transition-all duration-200'
+export const primaryButtonClass = 'primary-cta group relative isolate overflow-hidden inline-flex items-center justify-center min-h-[56px] px-8 py-3.5 rounded-2xl font-bold text-lg sm:text-xl text-[#21123B] bg-gradient-to-b from-[#FFE047] via-[#FFCC1E] to-[#F5B400] hover:from-[#FFE666] hover:via-[#FFD43B] hover:to-[#F7BC14] border border-[#E0A100] transition-all duration-200'
 
 export function PrimaryButton({ href = '#lead', children, className = '' }) {
   function handleClick() {
@@ -6,9 +6,15 @@ export function PrimaryButton({ href = '#lead', children, className = '' }) {
       window.dispatchEvent(new CustomEvent('open-lead-form'))
     }
   }
+  const content = (
+    <span className="relative z-10 inline-flex items-center justify-center gap-2.5">
+      <span>{children}</span>
+      <span aria-hidden="true" className="text-[1.05em] font-bold leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+    </span>
+  )
   return href === '#lead'
-    ? <button type="button" onClick={handleClick} className={`${primaryButtonClass} ${className}`}>{children}</button>
-    : <a href={href} className={`${primaryButtonClass} ${className}`}>{children}</a>
+    ? <button type="button" onClick={handleClick} className={`${primaryButtonClass} ${className}`}>{content}</button>
+    : <a href={href} className={`${primaryButtonClass} ${className}`}>{content}</a>
 }
 
 export function SecondaryButton({ href, children, className = '' }) {

@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 
 const creativeAdhyayanPoints = [
-    { text: 'Run by a real marketing agency', highlight: 'real marketing agency' },
-    { text: 'Practical-first learning approach', highlight: 'Practical-first learning' },
-    { text: 'Work on live client projects', highlight: 'live client projects' },
-    { text: 'Separate experts for each specialization', highlight: 'Separate experts' },
-    { text: 'Learn strategies used in actual campaigns', highlight: 'actual campaigns' },
-    { text: 'Understand real marketing challenges', highlight: 'real marketing challenges' },
+    { text: 'Run By A Real Marketing Agency', highlight: 'Real Marketing Agency' },
+    { text: 'Practical-First Learning Approach', highlight: 'Practical-First Learning' },
+    { text: 'Work On Live Client Projects', highlight: 'Live Client Projects' },
+    { text: 'Separate Experts For Each Specialization', highlight: 'Separate Experts' },
+    { text: 'Learn Strategies Used In Actual Campaigns', highlight: 'Actual Campaigns' },
+    { text: 'Understand Real Marketing Challenges', highlight: 'Real Marketing Challenges' },
 ]
 
 const otherInstitutePoints = [
-    { text: 'Mostly education-focused', highlight: 'education-focused' },
-    { text: 'Mostly theory-based teaching', highlight: 'theory-based teaching' },
-    { text: 'Limited real-world exposure', highlight: 'Limited real-world exposure' },
-    { text: 'Often one trainer teaches everything', highlight: 'one trainer' },
-    { text: 'Mostly learn from textbook examples', highlight: 'textbook examples' },
-    { text: 'Limited industry experience', highlight: 'Limited industry experience' },
+    { text: 'Mostly Education-Focused', highlight: 'Education-Focused' },
+    { text: 'Mostly Theory-Based Teaching', highlight: 'Theory-Based Teaching' },
+    { text: 'Limited Real-World Exposure', highlight: 'Limited Real-World Exposure' },
+    { text: 'Often One Trainer Teaches Everything', highlight: 'One Trainer' },
+    { text: 'Mostly Learn From Textbook Examples', highlight: 'Textbook Examples' },
+    { text: 'Limited Industry Experience', highlight: 'Limited Industry Experience' },
 ]
 
 // Timing (ms): left panel first, then VS badge, then the Creative Adhyayan panel.
@@ -29,15 +29,68 @@ const PULSE_STEP = 150
 const styles = `
 .comparison-orb {
     position: absolute;
-    width: 360px;
-    height: 360px;
+    width: 340px;
+    height: 340px;
     border-radius: 9999px;
     filter: blur(80px);
-    opacity: .5;
+    opacity: .55;
+    pointer-events: none;
+    animation: comparison-orb-drift 8s ease-in-out infinite;
+}
+.comparison-orb-left  { top: -110px; left: -110px; background: #FCE5E9; }
+.comparison-orb-right { bottom: -110px; right: -110px; background: #DDF5E8; animation-delay: -4s; }
+
+@keyframes comparison-orb-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(18px, -14px) scale(1.08); }
+}
+
+@keyframes comparison-vs-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes comparison-vs-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(68,39,112,.25); }
+    50% { transform: scale(1.06); box-shadow: 0 12px 28px rgba(113,71,184,.38); }
+}
+
+@keyframes comparison-icon-ring {
+    0% { transform: scale(.85); opacity: .5; }
+    70%, 100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes comparison-row-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+.comparison-vs-ring {
+    animation: comparison-vs-spin 16s linear infinite;
+}
+
+.comparison-section[data-visible="true"] .comparison-vs-badge {
+    animation: comparison-vs-pulse 2.8s ease-in-out infinite;
+}
+
+.comparison-icon-pulse {
+    position: relative;
+}
+.comparison-icon-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    opacity: 0;
+    animation: comparison-icon-ring 2.8s ease-out infinite;
+    animation-delay: var(--row-delay, 0ms);
     pointer-events: none;
 }
-.comparison-orb-left  { top: -120px; left: -120px; background: #FCE5E9; }
-.comparison-orb-right { bottom: -120px; right: -120px; background: #DDF5E8; }
+
+.comparison-section[data-visible="true"] .comparison-row {
+    animation: comparison-row-float 4.5s ease-in-out infinite;
+    animation-delay: calc(var(--panel-delay) + var(--row-delay) + 800ms);
+}
 
 /* Hidden state: only applied while JS is active and motion is allowed */
 .comparison-section[data-animate="true"] .comparison-panel,
@@ -98,11 +151,17 @@ const styles = `
 @media (prefers-reduced-motion: reduce) {
     .comparison-section .comparison-panel,
     .comparison-section .comparison-row,
-    .comparison-section .comparison-vs {
+    .comparison-section .comparison-vs,
+    .comparison-orb,
+    .comparison-vs-ring,
+    .comparison-vs-badge,
+    .comparison-icon-pulse::after {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+        animation: none !important;
     }
+    .comparison-icon-pulse::after { opacity: 0 !important; }
 }
 `
 
@@ -128,9 +187,9 @@ function ComparisonPanel({ title, items, positive, side }) {
     return (
         <div
             style={{ '--panel-delay': `${panelDelay}ms` }}
-            className={`comparison-panel h-full rounded-[28px] border-[3px] border-white p-4 shadow-[0_18px_42px_rgba(36,47,65,.08)] sm:p-6 lg:p-8 ${tone.panel}`}
+            className={`comparison-panel h-full rounded-[24px] border-[3px] border-white p-4 shadow-[0_14px_34px_rgba(36,47,65,.08)] sm:p-5 lg:p-6 ${tone.panel}`}
         >
-            <div className="comparison-title mx-auto mb-5 flex w-fit items-center gap-3 rounded-full border border-white/80 bg-white/90 py-2.5 pl-3 pr-5 shadow-[0_8px_24px_rgba(36,47,65,.08)] sm:mb-7 sm:py-3 sm:pl-4 sm:pr-6">
+            <div className="comparison-title mx-auto mb-4 flex w-fit items-center gap-2.5 rounded-full border border-white/80 bg-white/95 py-2 pl-2.5 pr-4 shadow-[0_6px_18px_rgba(36,47,65,.08)] sm:mb-5 sm:py-2.5 sm:pl-3 sm:pr-5">
                 <span
                     aria-hidden="true"
                     style={{
@@ -138,18 +197,18 @@ function ComparisonPanel({ title, items, positive, side }) {
                         '--pulse-delay': `${panelDelay + PULSE_START - 300}ms`,
                         '--pulse-scale': 1.5,
                     }}
-                    className={`comparison-icon grid h-11 w-11 shrink-0 place-items-center rounded-full text-3xl font-bold leading-none text-white sm:h-14 sm:w-14 ${tone.icon}`}
+                    className={`comparison-icon grid h-8 w-8 shrink-0 place-items-center rounded-full text-xl font-bold leading-none text-white sm:h-9 sm:w-9 sm:text-2xl ${tone.icon}`}
                 >
                     {tone.symbol}
                 </span>
-                <h2 className="font-['Bricolage_Grotesque'] text-lg font-bold leading-tight text-[#18315A] sm:text-2xl">{title}</h2>
+                <h3 className="font-['Bricolage_Grotesque'] text-base font-bold leading-tight text-[#18315A] sm:text-lg lg:text-xl">{title}</h3>
             </div>
-            <ul className="grid gap-3">
+            <ul className="grid gap-2.5">
                 {items.map(({ text, highlight }, index) => (
                     <li
                         key={text}
                         style={{ '--row-delay': `${index * ROW_STEP}ms` }}
-                        className="comparison-row flex min-h-[68px] items-center gap-3 rounded-2xl border border-white/80 bg-white/75 px-3 py-3 shadow-[0_6px_18px_rgba(36,47,65,.05)] sm:min-h-[76px] sm:gap-4 sm:px-5 sm:py-4"
+                        className="comparison-row flex min-h-[48px] items-center gap-3 rounded-xl border border-white/85 bg-white/85 px-3 py-2.5 shadow-[0_4px_14px_rgba(36,47,65,.05)] sm:min-h-[52px] sm:px-4"
                     >
                         <span
                             aria-hidden="true"
@@ -158,12 +217,12 @@ function ComparisonPanel({ title, items, positive, side }) {
                                 '--pulse-delay': `${panelDelay + PULSE_START + index * PULSE_STEP}ms`,
                                 '--pulse-scale': 1.7,
                             }}
-                            className={`comparison-icon grid h-10 w-10 shrink-0 place-items-center rounded-full text-2xl font-bold leading-none text-white ${tone.icon}`}
+                            className={`comparison-icon grid h-7 w-7 shrink-0 place-items-center rounded-full text-base font-bold leading-none text-white ${tone.icon}`}
                         >
                             {tone.symbol}
                         </span>
                         <span className="sr-only">{tone.label}: </span>
-                        <span className="text-sm font-medium leading-snug text-[#18315A] sm:text-base">
+                        <span className="text-xs font-medium leading-snug text-[#18315A] sm:text-sm">
                             <HighlightedText text={text} highlight={highlight} />
                         </span>
                     </li>
@@ -203,19 +262,25 @@ export default function LearningComparison() {
             data-animate={animate}
             data-visible={visible}
             aria-label="Creative Adhyayan compared with other institutes"
-            className="comparison-section relative overflow-hidden border-b border-[#E8E7E5] bg-[#F7F8F7] px-4 py-12 sm:px-7 sm:py-16 lg:px-10 lg:py-20"
+            className="comparison-section relative overflow-hidden border-b border-[#E8E7E5] bg-[#F7F8F7] px-4 py-10 sm:px-7 sm:py-12 lg:px-10 lg:py-14"
         >
             <style>{styles}</style>
             <div aria-hidden="true" className="comparison-orb comparison-orb-left" />
             <div aria-hidden="true" className="comparison-orb comparison-orb-right" />
-            <div className="relative mx-auto grid max-w-6xl items-stretch lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center">
+            <h2 className="relative mx-auto mb-7 max-w-3xl text-center font-['Bricolage_Grotesque'] text-2xl font-bold leading-tight text-[#18315A] sm:mb-9 sm:text-3xl lg:text-4xl">
+                Agency-Backed Learning, <span className="text-[#7147B8]">Not Just Classroom Theory</span>
+            </h2>
+            <div className="relative mx-auto grid max-w-5xl items-stretch lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center">
                 <ComparisonPanel title="Other Institutes" items={otherInstitutePoints} side="left" />
-                <span
+                <div
                     aria-hidden="true"
-                    className="comparison-vs relative z-10 mx-auto -my-5 grid h-[76px] w-[76px] place-items-center rounded-full border-[6px] border-[#F7F8F7] bg-[#7147B8] text-xl font-black uppercase text-white shadow-[0_8px_22px_rgba(68,39,112,.25)] lg:-mx-5 lg:my-0 lg:h-[88px] lg:w-[88px] lg:text-2xl"
+                    className="comparison-vs relative z-10 mx-auto -my-4 grid h-[64px] w-[64px] place-items-center lg:-mx-5 lg:my-0 lg:h-[74px] lg:w-[74px]"
                 >
-                    VS
-                </span>
+                    <span className="comparison-vs-ring absolute -inset-1.5 rounded-full border-2 border-dashed border-[#8E63D2]/50" />
+                    <span className="comparison-vs-badge grid h-full w-full place-items-center rounded-full border-[4px] border-[#F7F8F7] bg-[#7147B8] text-lg font-black uppercase text-white shadow-[0_8px_22px_rgba(68,39,112,.25)] lg:text-xl">
+                        VS
+                    </span>
+                </div>
                 <ComparisonPanel title="Creative Adhyayan" items={creativeAdhyayanPoints} positive side="right" />
             </div>
         </section>

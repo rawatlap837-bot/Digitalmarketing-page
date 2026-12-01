@@ -105,16 +105,15 @@ export default function InstituteCarousel() {
 
   return (
     <div className="mt-6">
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-        <div><h3 className="text-base font-bold text-[#21123B] sm:text-lg">A Look Inside Our Institute</h3></div>
-        <span className="text-[11px] font-medium text-[#7147B8]">Swipe Or Drag To Explore →</span>
+      <div className="mb-3">
+        <h3 className="text-base font-bold text-[#21123B] sm:text-lg">A Look Inside Our Institute</h3>
       </div>
       <div ref={carouselRef} className="institute-carousel cursor-grab overflow-x-auto pb-2 active:cursor-grabbing select-none" tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Institute photo carousel">
         <div className="flex w-max">
           {[0, 1].map(copy => (
             <ul key={copy} ref={copy === 0 ? firstListRef : undefined} aria-hidden={copy === 1 ? true : undefined} className="flex shrink-0 gap-4 pr-4">
-              {slides.map((photo, index) => <li key={`${copy}-${photo.src || index}`} className="w-[74vw] max-w-[300px] shrink-0 overflow-hidden rounded-2xl bg-[#F3ECFC] sm:w-[320px] sm:max-w-none lg:w-[360px]">
-                {photo.placeholder ? <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#F3ECFC] to-[#E6DCEF] text-[#502F81]"><span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#7147B8]"><HugeiconsIcon icon={Location01Icon} size={25} aria-hidden="true" /></span><span className="text-xs">Institute Photos Coming Soon</span></div> : <img src={photo.src} alt={photo.alt} width="800" height="600" loading="eager" decoding="async" draggable="false" className="pointer-events-none aspect-[4/3] w-full object-cover" />}
+              {slides.map((photo, index) => <li key={`${copy}-${photo.src || index}`} className="w-[82vw] max-w-[340px] shrink-0 overflow-hidden rounded-3xl bg-[#F3ECFC] sm:w-[360px] sm:max-w-none lg:w-[400px]">
+                {photo.placeholder ? <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-3xl bg-gradient-to-br from-[#F3ECFC] to-[#E6DCEF] text-[#502F81]"><span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[#7147B8]"><HugeiconsIcon icon={Location01Icon} size={25} aria-hidden="true" /></span><span className="text-xs">Institute Photos Coming Soon</span></div> : <img src={photo.src} alt={photo.alt} width="800" height="600" loading="eager" decoding="async" draggable="false" className="pointer-events-none aspect-[4/3] w-full rounded-3xl object-cover" />}
               </li>)}
             </ul>
           ))}
