@@ -201,7 +201,7 @@ function ComparisonPanel({ title, items, positive, side }) {
                 >
                     {tone.symbol}
                 </span>
-                <h3 className="font-['Bricolage_Grotesque'] text-base font-bold leading-tight text-[#18315A] sm:text-lg lg:text-xl">{title}</h3>
+                <h3 className="font-['Bricolage_Grotesque'] text-lg font-extrabold leading-tight text-[#18315A] sm:text-xl lg:text-2xl">{title}</h3>
             </div>
             <ul className="grid gap-2.5">
                 {items.map(({ text, highlight }, index) => (
@@ -281,7 +281,7 @@ export default function LearningComparison() {
                         VS
                     </span>
                 </div>
-                <ComparisonPanel title="Creative Adhyayan" items={creativeAdhyayanPoints} positive side="right" />
+                <ComparisonPanel title="At Creative Adhyayan" items={creativeAdhyayanPoints} positive side="right" />
             </div>
         </section>
     )

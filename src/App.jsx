@@ -31,8 +31,16 @@ export default function App() {
     })
 
     // Fade every visible text and UI component upward as it enters the viewport.
-    // Includes cards, lists, buttons, images, forms and FAQ rows.
-    const componentSelector = 'main h1, main h2, main h3, main p, main li, main label, main summary, main blockquote, main dt, main dd, main button:not(.primary-cta), main a:not(.primary-cta), main form, main article, main [class*="card"], main [class*="grid"] > li, footer h2, footer h3, footer p, footer li, footer a, footer button'
+    // Includes headings, cards, lists, buttons, images, carousels, maps, forms and FAQ rows.
+    const componentSelector = [
+      'main h1', 'main h2', 'main h3', 'main p',
+      'main li:not(.tools-track li):not(.institute-carousel li):not(.rm-item):not(.comparison-row)',
+      'main label', 'main details', 'main summary', 'main blockquote', 'main dt', 'main dd',
+      'main button', 'main a', 'main form', 'main article', 'main img:not(.tools-track img):not(.institute-carousel img)',
+      'main iframe', 'main aside', 'main .tools-carousel', 'main .institute-carousel',
+      'main [class*="card"]:not(.rm-item)', 'main [class*="grid"] > li:not(.rm-item):not(.comparison-row)',
+      'footer h2', 'footer h3', 'footer p', 'footer li', 'footer a', 'footer button',
+    ].join(', ')
 
     const textObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -41,7 +49,7 @@ export default function App() {
           textObserver.unobserve(entry.target)
         }
       })
-    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' })
+    }, { threshold: 0.01, rootMargin: '0px 0px -12px 0px' })
 
     let staggerIndex = 0
 
