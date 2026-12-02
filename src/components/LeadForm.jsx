@@ -14,6 +14,8 @@ const sheetWebhookUrl =
 const crmEndpoint =
   'https://nuursmovhbhislrphakl.supabase.co/functions/v1/capture-lead'
 
+const whatsappNumber = '919910232927'
+
 function createSubmissionId() {
   return globalThis.crypto?.randomUUID?.()
     || `${Date.now()}-${Math.random().toString(36).slice(2)}`
@@ -114,9 +116,13 @@ export default function LeadForm({ id, onSuccess }) {
         })
       }
 
+      const message = `Hi, I want to know more about the Digital Marketing Course. Name: ${values.name.trim()}, Phone: ${values.phone.trim()}, Status: ${values.status}`
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+
       onSuccess?.()
       setValues({ name: '', phone: '', email: '', status: '' })
       setSubmissionId(createSubmissionId())
+      window.location.assign(whatsappUrl)
     } catch (error) {
       setSubmitError(
         error.name === 'AbortError'
