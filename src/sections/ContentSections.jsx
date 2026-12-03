@@ -76,7 +76,7 @@ const contentSections = [
 export default function ContentSections() {
   return <>
     {contentSections.map((block, index) => <Fragment key={block.id}>
-      <ContentBlock block={block} alternate={index % 2 === 0} />
+      {block.id !== 'problem' && <ContentBlock block={block} alternate={index % 2 === 0} />}
       {block.id === 'solution' && <LearningComparison />}
       {block.id === 'ai' && <FinalCTA />}
     </Fragment>)}

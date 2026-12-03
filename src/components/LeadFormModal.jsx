@@ -40,7 +40,7 @@ export default function LeadFormModal() {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[#100D1B]/85 p-3 backdrop-blur-md sm:items-center sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#100D1B]/85 p-3 backdrop-blur-md sm:p-6"
       role="presentation"
       onMouseDown={event => {
         if (event.target === event.currentTarget) setOpen(false)
@@ -49,8 +49,8 @@ export default function LeadFormModal() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Get the free syllabus and seat details"
-        className="relative my-3 w-full max-w-[440px] sm:my-auto"
+        aria-label="Fill the Form to Get More Information"
+        className="relative my-auto w-full max-w-[440px]"
       >
         <button
           type="button"

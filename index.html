@@ -11,10 +11,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <!-- Meta Pixel Code: load only with an internet connection. -->
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <!-- Meta Pixel Code: load after page load so it does not block initial render. -->
     <script>
       if (navigator.onLine) {
         !(function (f, b, e, v, n, t, s) {
@@ -29,11 +37,22 @@
           n.loaded = !0;
           n.version = "2.0";
           n.queue = [];
-          t = b.createElement(e);
-          t.async = !0;
-          t.src = v;
-          s = b.getElementsByTagName(e)[0];
-          s.parentNode.insertBefore(t, s);
+          function loadPixel() {
+            if (f._fbqLoaded) return;
+            f._fbqLoaded = true;
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          }
+          if (b.readyState === "complete") {
+            setTimeout(loadPixel, 1200);
+          } else {
+            f.addEventListener("load", function () {
+              setTimeout(loadPixel, 1200);
+            }, { once: true });
+          }
         })(
           window,
           document,

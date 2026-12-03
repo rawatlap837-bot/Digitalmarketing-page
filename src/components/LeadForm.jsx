@@ -2,14 +2,13 @@ import { useState } from 'react'
 import { primaryButtonClass } from './Buttons'
 
 const formCopy = {
-  title: 'Get the Free Syllabus and Seat Details',
-  statuses: ['Student', 'Working', 'Business owner', 'Job seeker', 'Housewife'],
-  button: 'Book your slot now',
+  title: 'Fill the Form to Get More Information',
+  button: 'Register Now',
   privacy: 'We respect your privacy. No spam.',
 }
 
 const sheetWebhookUrl =
-  'https://script.google.com/macros/s/AKfycbykJVs2YIUDnyvm1sq2YKKZMT0d6xVsYA-kvWs0hEP0xyWAjFn1GnsICrycPhu0NTRF/exec'
+  'https://script.google.com/macros/s/AKfycbynBK2zAw71OeqBBIKO7jOuWrvheO8XXgDwBIjoMCgahULSwMs2L-AQowaCkN-bvvM8/exec'
 
 const crmEndpoint =
   'https://nuursmovhbhislrphakl.supabase.co/functions/v1/capture-lead'
@@ -25,8 +24,6 @@ export default function LeadForm({ id, onSuccess }) {
   const [values, setValues] = useState({
     name: '',
     phone: '',
-    email: '',
-    status: '',
   })
   const [errors, setErrors] = useState({})
   const [isSending, setIsSending] = useState(false)
@@ -50,14 +47,6 @@ export default function LeadForm({ id, onSuccess }) {
       nextErrors.phone = 'Please enter a valid phone number.'
     }
 
-    if (values.email.trim() && !/^\S+@\S+\.\S+$/.test(values.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.'
-    }
-
-    if (!values.status) {
-      nextErrors.status = 'Please choose your current status.'
-    }
-
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
 
@@ -71,10 +60,10 @@ export default function LeadForm({ id, onSuccess }) {
         external_lead_id: submissionId,
         name: values.name.trim(),
         phone: values.phone.trim(),
-        email: values.email.trim(),
+        email: '',
         service_name: 'Digital Marketing Course',
         lead_source: 'Digital Marketing',
-        message: `Current status: ${values.status}`,
+        message: 'Course enquiry submitted from landing page',
         landing_page_url: window.location.href,
       }
 
@@ -116,11 +105,11 @@ export default function LeadForm({ id, onSuccess }) {
         })
       }
 
-      const message = `Hi, I want to know more about the Digital Marketing Course. Name: ${values.name.trim()}, Phone: ${values.phone.trim()}, Status: ${values.status}`
+      const message = `Hi, I want to know more about the Digital Marketing Course. Name: ${values.name.trim()}, Phone: ${values.phone.trim()}`
       const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
 
       onSuccess?.()
-      setValues({ name: '', phone: '', email: '', status: '' })
+      setValues({ name: '', phone: '' })
       setSubmissionId(createSubmissionId())
       window.location.assign(whatsappUrl)
     } catch (error) {
@@ -171,39 +160,11 @@ export default function LeadForm({ id, onSuccess }) {
     >
       <div className="pr-8">
         <p className="mb-1 text-[11px] font-bold uppercase tracking-[.14em] text-[#FFD027]">Free course enquiry</p>
-        <h3 className="text-2xl font-bold leading-tight text-white">{formCopy.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#C8BEDA]">Share your details to get the syllabus and current batch information.</p>
+        <h3 className="text-lg font-bold leading-snug text-white sm:text-xl">{formCopy.title}</h3>
       </div>
 
       {field('name', 'Full name')}
       {field('phone', 'Phone or WhatsApp', 'tel')}
-      {field('email', 'Email (optional)', 'email')}
-
-      <div>
-        <label htmlFor={`${id}-status`} className="mb-1.5 block text-sm font-semibold text-[#E5DDF0]">
-          Current status
-        </label>
-        <select
-          id={`${id}-status`}
-          name="status"
-          value={values.status}
-          onChange={event =>
-            setValues(current => ({ ...current, status: event.target.value }))
-          }
-          className={inputClass}
-          aria-invalid={Boolean(errors.status)}
-        >
-          <option value="">Select</option>
-          {formCopy.statuses.map(status => (
-            <option key={status} value={status}>
-              {status}
-            </option>
-          ))}
-        </select>
-        <p className="text-bad text-sm" aria-live="polite">
-          {errors.status}
-        </p>
-      </div>
 
       {submitError && (
         <p className="text-sm text-red-300" role="alert">

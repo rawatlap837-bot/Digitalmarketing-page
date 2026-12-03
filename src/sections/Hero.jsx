@@ -37,8 +37,8 @@ export default function Hero() {
             <span className="hero-demo-item">Join a <span className="text-[#FFD027]">Free Demo Session</span> Every Saturday</span>
           </span>
         </p>
-        <p className="mx-auto mb-7 max-w-3xl text-[18px] leading-relaxed text-white/90 sm:mb-9 sm:text-xl">
-          Become An <strong className="font-extrabold capitalize text-[#E8C9FF] underline decoration-[#FFD027] decoration-2 underline-offset-4">AI-Powered Digital Marketer</strong> In Just 6 Months And Get <strong className="font-extrabold text-[#E8C9FF] underline decoration-[#FFD027] decoration-2 underline-offset-4">High-Paying Job Opportunities</strong>.
+        <p className="mx-auto mb-7 max-w-3xl text-[18px] leading-relaxed text-white sm:mb-9 sm:text-xl">
+          Become An <strong className="font-extrabold capitalize text-white underline decoration-[#FFD027] decoration-2 underline-offset-4">AI-Powered Digital Marketer</strong> In Just 6 Months And Get <strong className="font-extrabold text-white underline decoration-[#FFD027] decoration-2 underline-offset-4">High-Paying Job Opportunities</strong>.
         </p>
         <div className="mb-4 flex justify-center sm:mb-5"><PrimaryButton className="w-full min-[520px]:w-auto">{heroContent.primaryButton}</PrimaryButton></div>
         {heroContent.note && <p className="text-white/75 text-base sm:text-base mb-7 sm:mb-9"><RichText>{heroContent.note}</RichText></p>}

@@ -27,6 +27,12 @@ export default function InstituteCarousel() {
     let dragStartScroll = 0
     let resumeAt = 0
     let carry = 0
+    let loopWidth = firstList.offsetWidth
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => { loopWidth = firstList.offsetWidth })
+      : null
+    resizeObserver?.observe(firstList)
 
     const pauseBriefly = (ms = 2200) => {
       resumeAt = Date.now() + ms
@@ -36,16 +42,13 @@ export default function InstituteCarousel() {
       const dt = Math.min((now - lastTime) / 1000, 0.05)
       lastTime = now
 
-      if (!hovered && !dragging && Date.now() >= resumeAt) {
-        const loopWidth = firstList.offsetWidth
-        if (loopWidth > 0) {
-          carry += 80 * dt
-          const step = Math.trunc(carry)
-          if (step >= 1) {
-            carry -= step
-            const next = carousel.scrollLeft + step
-            carousel.scrollLeft = next >= loopWidth ? next - loopWidth : next
-          }
+      if (!hovered && !dragging && Date.now() >= resumeAt && loopWidth > 0) {
+        carry += 80 * dt
+        const step = Math.trunc(carry)
+        if (step >= 1) {
+          carry -= step
+          const next = carousel.scrollLeft + step
+          carousel.scrollLeft = next >= loopWidth ? next - loopWidth : next
         }
       }
 
@@ -91,6 +94,7 @@ export default function InstituteCarousel() {
 
     return () => {
       window.cancelAnimationFrame(rafId)
+      resizeObserver?.disconnect()
       carousel.removeEventListener('mouseenter', onMouseEnter)
       carousel.removeEventListener('mouseleave', onMouseLeave)
       carousel.removeEventListener('touchstart', onTouchStart)

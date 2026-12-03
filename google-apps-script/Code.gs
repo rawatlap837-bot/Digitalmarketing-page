@@ -6,8 +6,6 @@ const HEADERS = [
   "Submitted at",
   "Full name",
   "Phone / WhatsApp",
-  "Email",
-  "Current status",
 ];
 
 function doPost(event) {
@@ -15,10 +13,8 @@ function doPost(event) {
     const data = JSON.parse(event.postData.contents || "{}");
     const name = cleanCell(data.name);
     const phone = cleanCell(data.phone);
-    const email = cleanCell(data.email);
-    const status = cleanCell(data.status);
 
-    if (!name || !phone || !status) {
+    if (!name || !phone) {
       return jsonResponse({ ok: false, error: "Missing required fields." });
     }
 
@@ -31,7 +27,7 @@ function doPost(event) {
         sheet.appendRow(HEADERS);
         sheet.setFrozenRows(1);
       }
-      sheet.appendRow([new Date(), name, phone, email, status]);
+      sheet.appendRow([new Date(), name, phone]);
     } finally {
       lock.releaseLock();
     }
